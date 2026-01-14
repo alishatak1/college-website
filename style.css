@@ -1,0 +1,403 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+nav ul{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+nav ul li{
+    padding: 30px;
+    font-size: 1.2rem;
+}
+nav ul li a{
+    color: white;
+}
+
+/*HOME*/
+.hero{
+    background-image: url("https://college.adelaide.edu.au/wp-content/uploads/2023/07/Classroom_Leanne-Taylor.jpg");
+    min-height: 88vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+.hero .container2{
+  display: flex; 
+  justify-content: center;
+}
+.hero .container h1{
+  color: black;
+  text-align: center;
+  font-size: 3rem;
+}
+.hero .container1 h1{
+  color: white;
+  text-align: center;
+  font-size: 3rem;
+}
+.hero .container3{
+justify-content: center;
+  display: flex;
+  flex-direction: column;  
+  align-items: center;
+}
+.hero .container4 p{
+  color: white;
+  font-size: 2rem;
+}
+.hero .container5 p{
+  color: black;
+  text-align: center;
+  font-size: 2rem;
+}
+.hero-button {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  padding-top: 10px;
+}
+.hero-btn1{
+  background-color: rgb(255, 179, 0);
+  color: white;
+  border-radius: 5px;
+  padding: 15px;
+  text-decoration: none;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+}
+.hero-btn2{
+  color: white;
+  border: 2px solid white;
+  padding: 15px;
+  text-decoration: none;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+}
+
+/*About*/
+.about {
+  padding: 80px 20px;   /* makes it look like a full section */
+  background-color: #0f172a;
+}
+.about .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;     /* centers section on page */
+}
+.about img {
+  padding-top: 10px;
+  width: 550px;
+  height: 450px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.about h1{
+  text-align: center;
+  font-size: 2.5rem;
+  color: white;
+}
+.about h2 {
+  color: wheat;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 1.5rem;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.about-content p {
+  color: wheat;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.about-content {
+  width: 55%;
+  padding: 30px;
+  text-align: left;
+}
+
+/*Course*/
+.courses {
+  padding: 80px 20px;
+  background-color: #0f172a;
+  text-align: center;
+  min-height: 100vh;
+}
+.courses h2 {
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  color: white;
+}
+.courses .card {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.courses .card1,
+.courses .card2,
+.courses .card3 {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  width: 33%;
+  min-height: 500px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.courses img {
+  width: 100%;
+  object-fit: cover;
+  height: 350px;
+  border-radius: 8px;
+}
+.courses figcaption {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/*Event*/
+.events {
+  min-height: 100vh;
+  padding: 80px 40px;
+  background-color: #f5f7fa;
+  text-align: center;
+}
+.events h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+.tab {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  background-color: #e5e7eb;
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.tab.active {
+  background-color: #2563eb;
+  color: white;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.event-items {
+  display: none;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.5s ease;
+}
+.event-items.active {
+  display: flex;
+  gap: 20px;
+  opacity: 1;
+  transform: translateX(0);
+}
+.item img {
+  border-radius: 15px;
+  height: 260px;
+  width: 320px;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease;
+}
+.item img:hover {
+  transform: scale(1.05);
+}
+
+/*Admission*/
+.admission {
+  background-image: url("https://educatedquest.com/wp-content/uploads/2022/06/SPELMAN-COLLEGE-BY-AZUREE-WIITALA-3612-scaled.jpg");
+  background-position: center;
+  background-size: cover;
+  padding: 80px 20px;
+  background-color: #f5f5f5;
+}
+.admission .container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+}
+.admission h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.admission p {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.admission h2 {
+  text-align: left;
+  margin-bottom: 15px;
+}
+#admissionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+#admissionForm input,
+#admissionForm select {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+#admissionForm input[type="radio"] {
+  width: auto;
+  margin-right: 5px;
+}
+#admissionForm label {
+  margin-right: 15px;
+}
+#admissionForm select {
+  background-color: #fff;
+  cursor: pointer;
+}
+#admissionForm button {
+  padding: 12px;
+  background-color: #ffb703;
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#admissionForm button:hover {
+  background-color: #e0a800;
+}
+
+/*Contact*/
+.contact{
+  background-color: rgb(2, 2, 32);
+  color: white;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: center;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 1.3rem;
+
+}
+
+/*Footerr*/
+footer .container {
+  background-color: grey;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+}
+/* ===================== */
+/* MOBILE RESPONSIVE */
+/* ===================== */
+@media (max-width: 768px) {
+  /* Navbar */
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav ul li {
+    padding: 15px;
+    font-size: 1rem;
+  }
+  
+  /* Hero section */
+  .hero {
+    min-height: 90vh;
+    padding: 15px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero .container4 p,
+  .hero .container5 p {
+    font-size: 1.2rem;
+  }
+  .hero-button {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* About section */
+  .about .container {
+    flex-direction: column;
+  }
+  .about img {
+    width: 100%;
+    height: auto;
+  }
+  .about-content {
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+  }
+  .about-content p {
+    font-size: 1rem;
+  }
+
+  /* Courses */
+  .courses .card {
+    flex-direction: column;
+  }
+  .courses .card1,
+  .courses .card2,
+  .courses .card3 {
+    width: 100%;
+  }
+  .courses img {
+    height: 280px;
+  }
+
+  /* Events */
+  .event-items {
+    flex-direction: column;
+  }
+  .item img {
+    width: 100%;
+    height: 240px;
+  }
+
+  /* Admission */
+  .admission .container {
+    width: 100%;
+    padding: 20px;
+  }
+
+  /* Contact */
+  .contact {
+    font-size: 1rem;
+  }
+
+  /* Footer */
+  footer .container {
+    font-size: 0.8rem;
+  }
+}
+
+
