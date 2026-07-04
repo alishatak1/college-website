@@ -1,44 +1,258 @@
-// Smooth scrolling for navbar links
-document.querySelectorAll('nav ul li a').forEach(link => {
-  link.addEventListener('click', function (e) {
-    e.preventDefault();
+// =======================================
+// EDVORA COLLEGE WEBSITE
+// Modern JavaScript
+// =======================================
 
-    const targetId = this.getAttribute('href');
-    const targetSection = document.querySelector(targetId);
+// Smooth Scroll
 
-    targetSection.scrollIntoView({
-      behavior: 'smooth'
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+    anchor.addEventListener("click", function (e) {
+
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute("href"));
+
+        if (target) {
+
+            target.scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
     });
-  });
+
 });
 
-const tabs = document.querySelectorAll(".tab");
-const eventItems = document.querySelectorAll(".event-items");
 
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
+// =======================================
+// Sticky Navbar Effect
+// =======================================
 
-        // remove active from all buttons
-        tabs.forEach(t => t.classList.remove("active"));
+const navbar = document.querySelector(".navbar");
 
-        // hide all event sections
-        eventItems.forEach(item => item.classList.remove("active"));
+window.addEventListener("scroll", () => {
 
-        // activate clicked button
-        tab.classList.add("active");
+    if (window.scrollY > 80) {
 
-        // show correct section
-        const targetId = tab.getAttribute("data-category");
-        document.getElementById(targetId).classList.add("active");
-    });
+        navbar.style.background = "#0f172a";
+        navbar.style.padding = "14px 8%";
+        navbar.style.boxShadow = "0 10px 30px rgba(0,0,0,.2)";
+
+    }
+
+    else {
+
+        navbar.style.background = "rgba(15,23,42,.75)";
+        navbar.style.padding = "18px 8%";
+        navbar.style.boxShadow = "none";
+
+    }
+
 });
+
+
+// =======================================
+// Admission Form
+// =======================================
 
 const form = document.getElementById("admissionForm");
-form.addEventListener("submit", function (e) {
-    e.preventDefault(); // stop page refresh
 
-    alert("Your application has been submitted successfully. We will contact you soon.");
+if (form) {
 
-    form.reset(); // clear form after submission
+    form.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const button = form.querySelector("button");
+
+        button.innerText = "Submitting...";
+
+        setTimeout(() => {
+
+            const toast=document.createElement("div");
+
+toast.innerHTML="🎉 Application Submitted Successfully!";
+
+toast.style.position="fixed";
+
+toast.style.top="30px";
+
+toast.style.right="30px";
+
+toast.style.background="#2563eb";
+
+toast.style.color="white";
+
+toast.style.padding="18px 25px";
+
+toast.style.borderRadius="10px";
+
+toast.style.boxShadow="0 10px 25px rgba(0,0,0,.25)";
+
+toast.style.zIndex="9999";
+
+toast.style.fontWeight="600";
+
+document.body.appendChild(toast);
+
+setTimeout(()=>{
+
+toast.remove();
+
+},3000);
+
+            form.reset();
+
+            button.innerText = "Submit Application";
+
+        }, 1200);
+
+    });
+
+}
+
+
+// =======================================
+// Scroll Reveal Animation
+// =======================================
+
+const revealElements = document.querySelectorAll(
+
+    ".course-card, .event-card, .why-card, .feature, .testimonial-card"
+
+);
+
+function revealOnScroll() {
+
+    revealElements.forEach(element => {
+
+        const windowHeight = window.innerHeight;
+
+        const revealTop = element.getBoundingClientRect().top;
+
+        const revealPoint = 120;
+
+        if (revealTop < windowHeight - revealPoint) {
+
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
+
+        }
+
+    });
+
+}
+
+revealElements.forEach(element => {
+
+    element.style.opacity = "0";
+
+    element.style.transform = "translateY(60px)";
+
+    element.style.transition = "all .7s ease";
+
 });
 
+window.addEventListener("scroll", revealOnScroll);
+
+revealOnScroll();
+
+
+// =======================================
+// Gallery Hover Animation
+// =======================================
+
+const galleryImages = document.querySelectorAll(".gallery-grid img");
+
+galleryImages.forEach(image => {
+
+    image.addEventListener("mouseenter", () => {
+
+        image.style.filter = "brightness(110%)";
+
+    });
+
+    image.addEventListener("mouseleave", () => {
+
+        image.style.filter = "brightness(100%)";
+
+    });
+
+});
+
+
+// =======================================
+// Button Ripple Effect
+// =======================================
+
+const buttons = document.querySelectorAll(
+
+    ".btn-primary,.btn-secondary,.apply-btn,.course-btn"
+
+);
+
+buttons.forEach(button => {
+
+    button.addEventListener("mouseenter", () => {
+
+        button.style.transform = "translateY(-4px) scale(1.03)";
+
+    });
+
+    button.addEventListener("mouseleave", () => {
+
+        button.style.transform = "translateY(0) scale(1)";
+
+    });
+
+});
+
+
+// =======================================
+// Active Navigation Link
+// =======================================
+
+const sections = document.querySelectorAll("section");
+
+const navLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 120;
+
+        if (pageYOffset >= sectionTop) {
+
+            current = section.getAttribute("id");
+
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+
+// =======================================
+// Console Message
+// =======================================
+
+console.log("🎓 Welcome to Edvora College Website");
